@@ -1,0 +1,717 @@
+/* --- RESET E VARIÁVEIS --- */
+:root {
+    --marrom-base: #634B35;
+    --dourado: #C5A059;
+    --bege-botao: #E7D2B7;
+    --fundo-offwhite: #FAF7F5;
+    --branco: #FFFFFF;
+    --texto-escuro: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--fundo-offwhite);
+    color: var(--texto-escuro);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- HEADER REUTILIZÁVEL --- */
+.main-header {
+    background-color: var(--marrom-base);
+    padding: 20px 0;
+    width: 100%;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 50px; /* Ajuste conforme sua imagem */
+    display: block;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: var(--branco);
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+.navbar a:hover, .navbar a.active {
+    color: var(--dourado);
+    border-bottom: 1px solid var(--dourado);
+}
+
+.btn-login {
+    background-color: var(--bege-botao);
+    color: var(--texto-escuro);
+    padding: 8px 35px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: opacity 0.3s;
+}
+
+.btn-login:hover {
+    opacity: 0.8;
+}
+
+/* --- HERO SECTION (HOME) --- */
+.hero-section {
+    padding: 80px 0;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    color: var(--texto-escuro);
+}
+
+.hero-text .highlight {
+    color: var(--dourado);
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    color: #555;
+    max-width: 550px;
+}
+
+.hero-image-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.circle-image {
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid var(--marrom-base);
+}
+
+.circle-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- FOOTER REUTILIZÁVEL --- */
+.main-footer {
+    background-color: var(--marrom-base);
+    padding: 30px 0;
+    margin-top: 50px;
+}
+
+.footer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-logo img {
+    height: 40px;
+}
+
+.footer-info p {
+    color: var(--branco);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 992px) {
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .hero-text h1 { font-size: 2.5rem; }
+    .hero-text p { margin: 0 auto; }
+    
+    .circle-image {
+        width: 350px;
+        height: 350px;
+    }
+    
+}
+
+/* --- ESTILOS DA PÁGINA DE PRODUTOS --- */
+
+.products-section {
+    padding: 60px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    color: var(--marrom-base);
+    margin-bottom: 10px;
+}
+
+/* Sublinhado decorativo sob o título */
+.title-underline {
+    width: 80px;
+    height: 1px;
+    background-color: var(--dourado);
+    margin: 0 auto;
+}
+
+/* Grade de Produtos */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Grade responsiva */
+    gap: 20px;
+}
+
+/* Card de Produto Individual */
+.product-card {
+    background-color: var(--branco);
+    padding: 15px;
+    text-align: center;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.product-image {
+    width: 100%;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.product-card h3 {
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 10px;
+    color: var(--texto-escuro);
+}
+
+.product-card .price {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #000;
+    margin-bottom: 15px;
+}
+
+/* Botão "Ver Produto" */
+.btn-product {
+    display: inline-block;
+    background-color: var(--bege-botao);
+    color: var(--texto-escuro);
+    padding: 8px 25px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.btn-product:hover {
+    background-color: var(--dourado);
+    color: var(--branco);
+}
+
+/* Ajustes de Responsividade para Mobile */
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr); /* Dois produtos por linha em telas pequenas */
+        gap: 10px;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+}
+
+/* --- ESTILOS ESPECÍFICOS DE CONTATO --- */
+
+/* Hero Banner com Imagem e Card Central */
+.contact-hero {
+    margin-bottom: 80px;
+}
+
+.hero-banner-image {
+    width: 100%;
+    height: 400px;
+    background: url('../img/banner_contato.png') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.hero-overlay-card {
+    background-color: rgba(255, 255, 255, 0.70);
+    padding: 40px;
+    text-align: center;
+    max-width: 700px;
+    border-radius: 20px;
+}
+
+.hero-overlay-card h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: var(--marrom-base);
+    margin-bottom: 15px;
+}
+
+.hero-overlay-card p {
+    font-size: 1rem;
+    color: #634b35;
+}
+
+/* Layout Principal: Formulário vs Info */
+.contact-main {
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
+    margin-bottom: 100px;
+}
+
+/* Estilização do Formulário */
+.contact-form-wrapper {
+    flex: 1.2;
+}
+
+.form-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: var(--marrom-base);
+    margin-bottom: 40px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--dourado);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    width: 100%;
+    padding: 10px 0;
+    border: none;
+    border-bottom: 1px solid #dcc4a3;
+    background: transparent;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--texto-escuro);
+    outline: none;
+}
+
+.form-group textarea {
+    height: 100px;
+    border: 1px solid #dcc4a3; /* Textarea tem borda completa na imagem */
+    padding: 10px;
+    background-color: #fdfaf7;
+    border-radius: 4px;
+}
+
+.btn-submit {
+    background-color: var(--dourado);
+    color: white;
+    padding: 12px 60px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 20px;
+}
+
+.btn-submit:hover {
+    background-color: var(--marrom-base);
+}
+
+/* Card de Informações (Lado Direito) */
+.contact-info-card {
+    flex: 0.8;
+    background-color: var(--branco);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    height: fit-content;
+}
+
+.info-item {
+    margin-bottom: 30px;
+}
+
+.info-item h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: var(--dourado);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.info-item p {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    .contact-main {
+        flex-direction: column;
+    }
+    .contact-info-card {
+        order: 2;
+    }
+    .contact-form-wrapper {
+        order: 1;
+    }
+}
+
+/* --- ESTILOS DO BLOG --- */
+
+.blog-section {
+    padding: 60px 0 100px;
+}
+
+/* Grid de 3 colunas */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 50px;
+}
+
+/* Card do Post */
+.post-card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.post-image {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Garante que a imagem seja sempre quadrada */
+    overflow: hidden;
+    margin-bottom: 20px;
+    background-color: #eee;
+}
+
+.post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.post-card:hover .post-image img {
+    transform: scale(1.05);
+}
+
+/* Tag de Categoria */
+.post-category {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    color: var(--dourado);
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+/* Título do Post */
+.post-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    color: var(--marrom-base);
+    margin-bottom: 15px;
+    min-height: 3em; /* Alinha os títulos visualmente */
+}
+
+/* Resumo do Post */
+.post-excerpt {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Corta o texto em 3 linhas */
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Link Ler Artigo */
+.read-more {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--marrom-base);
+    text-decoration: none;
+    border-bottom: 1px solid var(--dourado);
+    align-self: flex-start;
+    padding-bottom: 2px;
+    transition: color 0.3s;
+}
+
+.read-more:hover {
+    color: var(--dourado);
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+    .post-title {
+        min-height: auto;
+    }
+}
+
+/* --- ESTILOS DA PÁGINA SOBRE NÓS --- */
+
+.about-page {
+    padding: 60px 0 100px;
+}
+
+/* Cabeçalho da página */
+.about-intro {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.about-intro .main-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2.8rem;
+    color: var(--marrom-base);
+    margin-bottom: 10px;
+    font-weight: 400;
+}
+
+.about-intro .subtitle {
+    font-size: 1.1rem;
+    color: var(--dourado);
+    font-weight: 300;
+}
+
+/* Linhas de conteúdo intercaladas */
+.about-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 80px;
+    margin-bottom: 100px;
+}
+
+/* Inverte a ordem para criar o efeito visual intercalado */
+.about-row.reverse {
+    flex-direction: row-reverse;
+}
+
+/* Texto das seções */
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    color: var(--marrom-base);
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.about-text p {
+    font-size: 1rem;
+    color: var(--texto-escuro);
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* Imagem com moldura dourada */
+.about-image {
+    flex: 1;
+}
+
+.image-border {
+    padding: 15px;
+    border: 1px solid var(--dourado);
+    background-color: var(--branco); /* Fundo branco entre imagem e borda */
+    display: inline-block;
+    width: 100%;
+}
+
+.image-border img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Responsividade para tablets e celulares */
+@media (max-width: 992px) {
+    .about-row, .about-row.reverse {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .about-intro .main-title {
+        font-size: 2.2rem;
+    }
+}
+
+/* --- LÓGICA DO MENU SANDUÍCHE --- */
+
+/* Esconde o checkbox real */
+#menu-toggle {
+    display: none;
+}
+
+/* Desenho do Ícone Sanduíche (3 linhas) */
+.menu-icon {
+    display: none; /* Escondido no desktop */
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    z-index: 1001;
+}
+
+.menu-icon span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: var(--dourado); /* Cor dourada da marca */
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Esconde o botão original "Entrar" no menu desktop */
+.mobile-only {
+    display: none;
+}
+
+/* --- RESPONSIVIDADE (Telas até 992px) --- */
+@media (max-width: 992px) {
+    .menu-icon {
+        display: flex; /* Mostra o ícone no mobile */
+    }
+
+    .auth-button {
+        display: none; /* Esconde o botão solto no header */
+    }
+
+    .mobile-only {
+        display: block; /* Mostra o botão Entrar dentro da lista do menu */
+        margin-top: 20px;
+    }
+
+    /* Estilização da Navbar em modo Mobile */
+    .navbar {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Começa fora da tela (à direita) */
+        width: 70%;
+        height: 100vh;
+        background-color: var(--marrom-base);
+        padding-top: 100px;
+        transition: right 0.4s ease;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+        z-index: 1000;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .navbar ul li a {
+        font-size: 1.2rem;
+    }
+
+    /* MÁGICA: Quando o checkbox é marcado, a navbar aparece */
+    #menu-toggle:checked ~ .navbar {
+        right: 0; /* Desliza para dentro da tela */
+    }
+
+    /* Animação do ícone para virar um "X" quando aberto */
+    #menu-toggle:checked ~ .menu-icon span:nth-child(1) {
+        transform: translateY(8.5px) rotate(45deg);
+    }
+
+    #menu-toggle:checked ~ .menu-icon span:nth-child(2) {
+        opacity: 0;
+    }
+
+    #menu-toggle:checked ~ .menu-icon span:nth-child(3) {
+        transform: translateY(-8.5px) rotate(-45deg);
+    }
+}
